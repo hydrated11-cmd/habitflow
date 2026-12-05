@@ -188,7 +188,9 @@ Files: `monster/script.js`, `monster/index.html`, `monster/style.css`, `monster/
   `tests/logic.test.js` + `tests/storage.test.js` + `tests/app.test.js`
   (jsdom integration walkthrough); **60/60 tests**.
 - **P3 ✅** LICENSE, .gitignore, .gitattributes, .editorconfig, eslint.config.js
-  (ESLint 9 flat), `.github/workflows/ci.yml` (Node 20+22), SECURITY.md,
+  (ESLint 9 flat), `.github/workflows/ci.yml` (Node 22+24 — revised from
+  the plan's 20+22: Node 20 hit EOL in April 2026 and jsdom's undici@8
+  requires Node ≥ 22.15 zstd APIs), SECURITY.md,
   CONTRIBUTING.md, CHANGELOG.md, README rewrite — including the plan-required
   **comparison note** (How it compares) and the **`monster/` folder-name
   explanation**. **Prettier adopted** (`.prettierrc` + `.prettierignore` +

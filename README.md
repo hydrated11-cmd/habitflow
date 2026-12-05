@@ -132,8 +132,8 @@ npm run lint       # ESLint 9
 npm run format     # Prettier, applied repo-wide
 ```
 
-CI runs format check + lint + tests on Node 20 and 22 for every push and
-pull request.
+CI runs format check + lint + tests on Node 22 and 24 (current LTS lines)
+for every push and pull request.
 
 ## How it compares
 

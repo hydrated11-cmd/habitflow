@@ -12,7 +12,10 @@ jobs:
 
     strategy:
       matrix:
-        node-version: [20.x, 22.x]
+        # Node 20 went EOL in April 2026; jsdom's undici@8 needs the
+        # zstd APIs that only exist in Node >= 22.15, so test the two
+        # supported LTS lines.
+        node-version: [22.x, 24.x]
 
     steps:
       - name: Checkout

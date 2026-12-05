@@ -19,7 +19,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   tracker, scoped appearance reset), and full habit/goal CRUD through the
   modal forms.
 - **CI** — GitHub Actions workflow running format check + lint + tests on
-  Node 20 and 22.
+  Node 22 and 24 (current LTS lines; Node 20 is EOL and unsupported by
+  the test toolchain).
 - **Linting** — ESLint 9 flat config (`npm run lint`).
 - **Formatting** — Prettier (`npm run format` / `format:check`), enforced in CI.
 - **Repo hygiene** — MIT `LICENSE`, `.gitignore`, `.gitattributes` (LF),
