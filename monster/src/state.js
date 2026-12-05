@@ -3,7 +3,7 @@
 (() => {
     const runtime = (window.HabitFlowModules ||= {});
 
-    runtime.APP_VERSION = "2.0.0";
+    runtime.APP_VERSION = "2.1.0";
     runtime.STORAGE_KEYS = {
         habits: "ht_habits_v1",
         history: "ht_history_v1",

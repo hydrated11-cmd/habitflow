@@ -524,7 +524,7 @@ test("export produces a valid versioned backup blob", async () => {
         });
 
         const backup = JSON.parse(text);
-        assert.equal(backup.version, "2.0.0");
+        assert.equal(backup.version, "2.1.0");
         assert.ok(Array.isArray(backup.habits) && backup.habits.length === 8);
         assert.ok(backup.history && typeof backup.history === "object");
         assert.ok(backup.settings && backup.settings.theme);
@@ -794,7 +794,7 @@ test("settings page renders version, populates icon picker, menu aria toggles", 
         // Version element driven by APP_VERSION (was a silent no-op).
         assert.equal(
             doc.querySelector("[data-app-version]").textContent,
-            "2.0.0",
+            "2.1.0",
         );
 
         // Icon datalist filled from ICONS (was never populated).
