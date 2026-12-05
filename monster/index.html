@@ -1,1715 +1,1733 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>HabitFlow — Personal Productivity Dashboard</title>
+        <meta name="theme-color" content="#4f6df5" />
+        <link rel="manifest" href="manifest.webmanifest" />
+        <link rel="icon" type="image/svg+xml" href="icon.svg" />
+        <link rel="apple-touch-icon" href="icon.svg" />
+        <title>HabitFlow — Personal Productivity Dashboard</title>
 
-  <meta
-    name="description"
-    content="HabitFlow — a premium personal habit and productivity dashboard."
-  >
+        <meta
+            name="description"
+            content="HabitFlow — a premium personal habit and productivity dashboard."
+        />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet"
-  >
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+            rel="stylesheet"
+        />
 
-  <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="style.css" />
 
-  <script
-    src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"
-    defer
-  ></script>
+        <script src="vendor/chart.umd.js" defer></script>
 
-  <script src="src/state.js" defer></script>
-  <script src="src/renderer.js" defer></script>
-  <script src="src/utils.js" defer></script>
-  <script src="src/storage.js" defer></script>
-  <script src="src/events.js" defer></script>
-  <script src="src/navigation.js" defer></script>
-  <script src="script.js" defer></script>
-</head>
+        <script src="src/logic.js" defer></script>
+        <script src="src/state.js" defer></script>
+        <script src="src/renderer.js" defer></script>
+        <script src="src/utils.js" defer></script>
+        <script src="src/storage.js" defer></script>
+        <script src="src/events.js" defer></script>
+        <script src="src/navigation.js" defer></script>
+        <script src="script.js" defer></script>
+    </head>
 
-<body>
-  <div class="app-shell">
+    <body>
+        <div class="app-shell">
+            <!-- Mobile overlay -->
+            <div
+                id="sidebarOverlay"
+                class="sidebar-overlay"
+                aria-hidden="true"
+            ></div>
 
-    <!-- Mobile overlay -->
-    <div
-      id="sidebarOverlay"
-      class="sidebar-overlay"
-      aria-hidden="true"
-    ></div>
-
-    <!-- =========================
+            <!-- =========================
          SIDEBAR
     ========================== -->
-    <aside
-      id="sidebar"
-      class="sidebar"
-      aria-label="Main navigation"
-    >
-      <div class="sidebar-inner">
+            <aside id="sidebar" class="sidebar" aria-label="Main navigation">
+                <div class="sidebar-inner">
+                    <div class="brand">
+                        <div class="brand-mark" aria-hidden="true">
+                            <span>H</span>
+                        </div>
 
-        <div class="brand">
-          <div class="brand-mark" aria-hidden="true">
-            <span>H</span>
-          </div>
+                        <div class="brand-text">
+                            <strong>HabitFlow</strong>
+                            <span>Personal OS</span>
+                        </div>
 
-          <div class="brand-text">
-            <strong>HabitFlow</strong>
-            <span>Personal OS</span>
-          </div>
+                        <button
+                            id="sidebarCollapseBtn"
+                            class="icon-button sidebar-collapse"
+                            type="button"
+                            aria-label="Collapse sidebar"
+                            title="Collapse sidebar"
+                        >
+                            <span class="icon">‹</span>
+                        </button>
+                    </div>
 
-          <button
-            id="sidebarCollapseBtn"
-            class="icon-button sidebar-collapse"
-            type="button"
-            aria-label="Collapse sidebar"
-            title="Collapse sidebar"
-          >
-            <span class="icon">‹</span>
-          </button>
-        </div>
+                    <nav class="main-nav">
+                        <div class="nav-section-label">Workspace</div>
 
-        <nav class="main-nav">
-          <div class="nav-section-label">Workspace</div>
+                        <button
+                            class="nav-item active"
+                            data-page="dashboard"
+                            type="button"
+                        >
+                            <span class="nav-icon">⌂</span>
+                            <span class="nav-label">Dashboard</span>
+                        </button>
 
-          <button
-            class="nav-item active"
-            data-page="dashboard"
-            type="button"
-          >
-            <span class="nav-icon">⌂</span>
-            <span class="nav-label">Dashboard</span>
-          </button>
+                        <button
+                            class="nav-item"
+                            data-page="calendar"
+                            type="button"
+                        >
+                            <span class="nav-icon">▣</span>
+                            <span class="nav-label">Calendar</span>
+                        </button>
 
-          <button
-            class="nav-item"
-            data-page="calendar"
-            type="button"
-          >
-            <span class="nav-icon">▣</span>
-            <span class="nav-label">Calendar</span>
-          </button>
+                        <button
+                            class="nav-item"
+                            data-page="statistics"
+                            type="button"
+                        >
+                            <span class="nav-icon">◒</span>
+                            <span class="nav-label">Statistics</span>
+                        </button>
 
-          <button
-            class="nav-item"
-            data-page="statistics"
-            type="button"
-          >
-            <span class="nav-icon">◒</span>
-            <span class="nav-label">Statistics</span>
-          </button>
+                        <button
+                            class="nav-item"
+                            data-page="goals"
+                            type="button"
+                        >
+                            <span class="nav-icon">◎</span>
+                            <span class="nav-label">Goals</span>
+                        </button>
 
-          <button
-            class="nav-item"
-            data-page="goals"
-            type="button"
-          >
-            <span class="nav-icon">◎</span>
-            <span class="nav-label">Goals</span>
-          </button>
+                        <div class="nav-section-label settings-label">
+                            System
+                        </div>
 
-          <div class="nav-section-label settings-label">System</div>
+                        <button
+                            class="nav-item"
+                            data-page="settings"
+                            type="button"
+                        >
+                            <span class="nav-icon">⚙</span>
+                            <span class="nav-label">Settings</span>
+                        </button>
+                    </nav>
 
-          <button
-            class="nav-item"
-            data-page="settings"
-            type="button"
-          >
-            <span class="nav-icon">⚙</span>
-            <span class="nav-label">Settings</span>
-          </button>
-        </nav>
+                    <div class="sidebar-bottom">
+                        <div class="sidebar-quote">
+                            <div class="quote-mark">“</div>
+                            <p id="sidebarQuote">
+                                Consistency beats motivation.
+                            </p>
+                        </div>
 
-        <div class="sidebar-bottom">
+                        <div class="sidebar-profile">
+                            <div class="profile-avatar">T</div>
 
-          <div class="sidebar-quote">
-            <div class="quote-mark">“</div>
-            <p id="sidebarQuote">
-              Consistency beats motivation.
-            </p>
-          </div>
-
-          <div class="sidebar-profile">
-            <div class="profile-avatar">T</div>
-
-            <div class="profile-info">
-              <strong>Tirthraj</strong>
-              <span>Personal workspace</span>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </aside>
-
-    <!-- =========================
-         MAIN CONTENT
-    ========================== -->
-    <main class="main-content">
-
-      <!-- TOP BAR -->
-      <header class="topbar">
-
-        <div class="topbar-left">
-          <button
-            id="mobileMenuBtn"
-            class="icon-button mobile-menu-button"
-            type="button"
-            aria-label="Open navigation menu"
-            title="Open navigation menu"
-          >
-            ☰
-          </button>
-
-          <div class="topbar-context">
-            <span class="topbar-context-label">Workspace</span>
-            <strong id="topbarPageTitle">Dashboard</strong>
-          </div>
-        </div>
-
-        <div class="topbar-right">
-
-          <div class="topbar-date">
-            <span class="topbar-date-dot"></span>
-            <span id="topbarDate">Monday, August 17</span>
-          </div>
-
-          <button
-            id="themeQuickToggle"
-            class="icon-button"
-            type="button"
-            aria-label="Toggle theme"
-            title="Toggle theme"
-          >
-            ☼
-          </button>
-
-          <button
-            class="icon-button"
-            type="button"
-            data-page="settings"
-            aria-label="Open settings"
-            title="Settings"
-          >
-            ⚙
-          </button>
-        </div>
-      </header>
-
-      <!-- PAGE CONTAINER -->
-      <div class="page-container">
-
-        <!-- ==================================================
-             DASHBOARD PAGE
-        =================================================== -->
-        <section
-          id="page-dashboard"
-          class="page active"
-          data-page-view="dashboard"
-        >
-
-          <!-- HERO -->
-          <section class="hero-section">
-
-            <div class="hero-copy">
-              <div class="eyebrow">
-                <span class="eyebrow-dot"></span>
-                Your daily progress
-              </div>
-
-              <h1 id="greeting">
-                Good afternoon, Tirthraj.
-              </h1>
-
-              <p>
-                Build better habits. Become better every day.
-              </p>
-
-              <div class="hero-date" id="heroDate">
-                Monday, August 17, 2026
-              </div>
-            </div>
-
-            <div class="hero-actions">
-              <button
-                id="heroAddHabitBtn"
-                class="button button-primary"
-                type="button"
-              >
-                <span class="button-icon">＋</span>
-                Add Habit
-              </button>
-            </div>
-
-          </section>
-
-          <!-- STATISTICS -->
-          <section class="stats-grid">
-
-            <article class="stat-card">
-              <div class="stat-card-top">
-                <div class="stat-icon stat-icon-orange">🔥</div>
-                <span class="stat-label">Current Streak</span>
-              </div>
-
-              <div class="stat-value" id="statCurrentStreak">0</div>
-
-              <div class="stat-meta">
-                <span id="statCurrentStreakMeta">
-                  days in a row
-                </span>
-              </div>
-            </article>
-
-            <article class="stat-card">
-              <div class="stat-card-top">
-                <div class="stat-icon stat-icon-purple">✦</div>
-                <span class="stat-label">Best Streak</span>
-              </div>
-
-              <div class="stat-value" id="statBestStreak">0</div>
-
-              <div class="stat-meta">
-                <span>personal record</span>
-              </div>
-            </article>
-
-            <article class="stat-card">
-              <div class="stat-card-top">
-                <div class="stat-icon stat-icon-green">✓</div>
-                <span class="stat-label">Completion Rate</span>
-              </div>
-
-              <div class="stat-value">
-                <span id="statCompletionRate">0</span><small>%</small>
-              </div>
-
-              <div class="stat-meta">
-                <span>overall performance</span>
-              </div>
-            </article>
-
-            <article class="stat-card">
-              <div class="stat-card-top">
-                <div class="stat-icon stat-icon-blue">◈</div>
-                <span class="stat-label">Active Habits</span>
-              </div>
-
-              <div class="stat-value" id="statActiveHabits">0</div>
-
-              <div class="stat-meta">
-                <span>habits you're tracking</span>
-              </div>
-            </article>
-
-            <article class="stat-card">
-              <div class="stat-card-top">
-                <div class="stat-icon stat-icon-gray">◷</div>
-                <span class="stat-label">Days Tracked</span>
-              </div>
-
-              <div class="stat-value" id="statDaysTracked">0</div>
-
-              <div class="stat-meta">
-                <span>days with activity</span>
-              </div>
-            </article>
-
-          </section>
-
-          <!-- DASHBOARD TWO COLUMN -->
-          <section class="dashboard-grid">
-
-            <!-- MAIN TRACKER -->
-            <div class="dashboard-main-column">
-
-              <!-- TODAY OVERVIEW -->
-              <section class="panel today-panel">
-
-                <div class="panel-header">
-
-                  <div>
-                    <div class="panel-kicker">Today</div>
-                    <h2>Daily progress</h2>
-                  </div>
-
-                  <div class="today-progress-label">
-                    <strong id="todayCompletedCount">0</strong>
-                    <span>/</span>
-                    <span id="todayTotalCount">0</span>
-                  </div>
-
+                            <div class="profile-info">
+                                <strong>Friend</strong>
+                                <span>Personal workspace</span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-
-                <div class="progress-track large">
-                  <div
-                    id="todayProgressBar"
-                    class="progress-fill"
-                    style="width: 0%"
-                  ></div>
-                </div>
-
-                <div
-                  id="todayHabitsList"
-                  class="today-habits-list"
-                ></div>
-
-              </section>
-
-              <!-- HABIT TRACKER -->
-              <section class="panel tracker-panel">
-
-                <div class="panel-header tracker-header">
-
-                  <div>
-                    <div class="panel-kicker">Habit tracker</div>
-                    <h2 id="trackerMonthTitle">August 2026</h2>
-                  </div>
-
-                  <div class="month-controls">
-
-                    <button
-                      id="prevMonthBtn"
-                      class="icon-button"
-                      type="button"
-                      aria-label="Previous month"
-                      title="Previous month"
-                    >
-                      ‹
-                    </button>
-
-                    <button
-                      id="todayMonthBtn"
-                      class="button button-secondary button-small"
-                      type="button"
-                    >
-                      Today
-                    </button>
-
-                    <button
-                      id="nextMonthBtn"
-                      class="icon-button"
-                      type="button"
-                      aria-label="Next month"
-                      title="Next month"
-                    >
-                      ›
-                    </button>
-
-                  </div>
-
-                </div>
-
-                <div class="tracker-scroll">
-
-                  <div
-                    id="habitTracker"
-                    class="habit-tracker"
-                    role="grid"
-                    aria-label="Monthly habit tracker"
-                  ></div>
-
-                </div>
-
-              </section>
-
-            </div>
-
-            <!-- RIGHT COLUMN -->
-            <aside class="dashboard-side-column">
-
-              <!-- MOTIVATION -->
-              <section class="panel motivation-panel">
-
-                <div class="motivation-icon">✦</div>
-
-                <div class="panel-kicker">
-                  Daily reminder
-                </div>
-
-                <blockquote id="motivationQuote">
-                  “Consistency beats motivation.”
-                </blockquote>
-
-                <div class="motivation-footer">
-                  <span id="motivationQuoteIndex">01</span>
-                  <span class="motivation-line"></span>
-                  <span>Keep going</span>
-                </div>
-
-              </section>
-
-              <!-- WEEKLY SUMMARY -->
-              <section class="panel weekly-panel">
-
-                <div class="panel-header compact">
-                  <div>
-                    <div class="panel-kicker">This week</div>
-                    <h2>Weekly summary</h2>
-                  </div>
-                </div>
-
-                <div class="weekly-main-stat">
-                  <strong id="weeklyCompleted">0</strong>
-                  <span>/</span>
-                  <span id="weeklyPossible">0</span>
-                </div>
-
-                <div class="weekly-label">
-                  completed check-ins
-                </div>
-
-                <div class="progress-track">
-                  <div
-                    id="weeklyProgressBar"
-                    class="progress-fill"
-                    style="width: 0%"
-                  ></div>
-                </div>
-
-                <div class="weekly-metrics">
-
-                  <div class="weekly-metric">
-                    <span>Completion</span>
-                    <strong id="weeklyCompletion">0%</strong>
-                  </div>
-
-                  <div class="weekly-metric">
-                    <span>Best day</span>
-                    <strong id="weeklyBestDay">—</strong>
-                  </div>
-
-                </div>
-
-              </section>
-
-              <!-- QUICK ACTIONS -->
-              <section class="panel quick-actions-panel">
-
-                <div class="panel-header compact">
-                  <div>
-                    <div class="panel-kicker">Shortcuts</div>
-                    <h2>Quick actions</h2>
-                  </div>
-                </div>
-
-                <div class="quick-actions">
-
-                  <button
-                    id="quickAddHabit"
-                    class="quick-action"
-                    type="button"
-                  >
-                    <span class="quick-action-icon">＋</span>
-                    <span>
-                      <strong>Add habit</strong>
-                      <small>Create something new</small>
-                    </span>
-                    <span class="quick-action-arrow">→</span>
-                  </button>
-
-                  <button
-                    class="quick-action"
-                    type="button"
-                    data-page="statistics"
-                  >
-                    <span class="quick-action-icon">◒</span>
-                    <span>
-                      <strong>View statistics</strong>
-                      <small>See your performance</small>
-                    </span>
-                    <span class="quick-action-arrow">→</span>
-                  </button>
-
-                  <button
-                    class="quick-action"
-                    type="button"
-                    data-page="goals"
-                  >
-                    <span class="quick-action-icon">◎</span>
-                    <span>
-                      <strong>Manage goals</strong>
-                      <small>Track what matters</small>
-                    </span>
-                    <span class="quick-action-arrow">→</span>
-                  </button>
-
-                </div>
-
-              </section>
-
             </aside>
 
-          </section>
+            <!-- =========================
+         MAIN CONTENT
+    ========================== -->
+            <main class="main-content">
+                <!-- TOP BAR -->
+                <header class="topbar">
+                    <div class="topbar-left">
+                        <button
+                            id="mobileMenuBtn"
+                            class="icon-button mobile-menu-button"
+                            type="button"
+                            aria-label="Open navigation menu"
+                            aria-expanded="false"
+                            aria-controls="sidebar"
+                            title="Open navigation menu"
+                        >
+                            ☰
+                        </button>
 
-        </section>
+                        <div class="topbar-context">
+                            <span class="topbar-context-label">Workspace</span>
+                            <strong id="topbarPageTitle">Dashboard</strong>
+                        </div>
+                    </div>
 
-        <!-- ==================================================
+                    <div class="topbar-right">
+                        <div class="topbar-date">
+                            <span class="topbar-date-dot"></span>
+                            <span id="topbarDate">Monday, August 17</span>
+                        </div>
+
+                        <button
+                            id="themeQuickToggle"
+                            class="icon-button"
+                            type="button"
+                            aria-label="Toggle theme"
+                            title="Toggle theme"
+                        >
+                            ☼
+                        </button>
+
+                        <button
+                            class="icon-button"
+                            type="button"
+                            data-page="settings"
+                            aria-label="Open settings"
+                            title="Settings"
+                        >
+                            ⚙
+                        </button>
+                    </div>
+                </header>
+
+                <!-- PAGE CONTAINER -->
+                <div class="page-container">
+                    <!-- ==================================================
+             DASHBOARD PAGE
+        =================================================== -->
+                    <section
+                        id="page-dashboard"
+                        class="page active"
+                        data-page-view="dashboard"
+                    >
+                        <!-- HERO -->
+                        <section class="hero-section">
+                            <div class="hero-copy">
+                                <div class="eyebrow">
+                                    <span class="eyebrow-dot"></span>
+                                    Your daily progress
+                                </div>
+
+                                <h1 id="greeting">Good day, Friend.</h1>
+
+                                <p>
+                                    Build better habits. Become better every
+                                    day.
+                                </p>
+
+                                <div class="hero-date" id="heroDate">
+                                    Monday, August 17, 2026
+                                </div>
+                            </div>
+
+                            <div class="hero-actions">
+                                <button
+                                    id="heroAddHabitBtn"
+                                    class="button button-primary"
+                                    type="button"
+                                >
+                                    <span class="button-icon">＋</span>
+                                    Add Habit
+                                </button>
+                            </div>
+                        </section>
+
+                        <!-- STATISTICS -->
+                        <section class="stats-grid">
+                            <article
+                                class="stat-card"
+                                data-section="currentStreak"
+                            >
+                                <div class="stat-card-top">
+                                    <div class="stat-icon stat-icon-orange">
+                                        🔥
+                                    </div>
+                                    <span class="stat-label"
+                                        >Current Streak</span
+                                    >
+                                </div>
+
+                                <div class="stat-value" id="statCurrentStreak">
+                                    0
+                                </div>
+
+                                <div class="stat-meta">
+                                    <span id="statCurrentStreakMeta">
+                                        days in a row
+                                    </span>
+                                </div>
+                            </article>
+
+                            <article
+                                class="stat-card"
+                                data-section="bestStreak"
+                            >
+                                <div class="stat-card-top">
+                                    <div class="stat-icon stat-icon-purple">
+                                        ✦
+                                    </div>
+                                    <span class="stat-label">Best Streak</span>
+                                </div>
+
+                                <div class="stat-value" id="statBestStreak">
+                                    0
+                                </div>
+
+                                <div class="stat-meta">
+                                    <span>personal record</span>
+                                </div>
+                            </article>
+
+                            <article
+                                class="stat-card"
+                                data-section="completionRate"
+                            >
+                                <div class="stat-card-top">
+                                    <div class="stat-icon stat-icon-green">
+                                        ✓
+                                    </div>
+                                    <span class="stat-label"
+                                        >Completion Rate</span
+                                    >
+                                </div>
+
+                                <div class="stat-value">
+                                    <span id="statCompletionRate">0</span
+                                    ><small>%</small>
+                                </div>
+
+                                <div class="stat-meta">
+                                    <span>overall performance</span>
+                                </div>
+                            </article>
+
+                            <article
+                                class="stat-card"
+                                data-section="activeHabits"
+                            >
+                                <div class="stat-card-top">
+                                    <div class="stat-icon stat-icon-blue">
+                                        ◈
+                                    </div>
+                                    <span class="stat-label"
+                                        >Active Habits</span
+                                    >
+                                </div>
+
+                                <div class="stat-value" id="statActiveHabits">
+                                    0
+                                </div>
+
+                                <div class="stat-meta">
+                                    <span>habits you're tracking</span>
+                                </div>
+                            </article>
+
+                            <article
+                                class="stat-card"
+                                data-section="daysTracked"
+                            >
+                                <div class="stat-card-top">
+                                    <div class="stat-icon stat-icon-gray">
+                                        ◷
+                                    </div>
+                                    <span class="stat-label">Days Tracked</span>
+                                </div>
+
+                                <div class="stat-value" id="statDaysTracked">
+                                    0
+                                </div>
+
+                                <div class="stat-meta">
+                                    <span>days with activity</span>
+                                </div>
+                            </article>
+                        </section>
+
+                        <!-- DASHBOARD TWO COLUMN -->
+                        <section class="dashboard-grid">
+                            <!-- MAIN TRACKER -->
+                            <div class="dashboard-main-column">
+                                <!-- TODAY OVERVIEW -->
+                                <section
+                                    class="panel today-panel"
+                                    data-section="dailyProgress"
+                                >
+                                    <div class="panel-header">
+                                        <div>
+                                            <div class="panel-kicker">
+                                                Today
+                                            </div>
+                                            <h2>Daily progress</h2>
+                                        </div>
+
+                                        <div class="today-progress-label">
+                                            <strong id="todayCompletedCount"
+                                                >0</strong
+                                            >
+                                            <span>/</span>
+                                            <span id="todayTotalCount">0</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="progress-track large">
+                                        <div
+                                            id="todayProgressBar"
+                                            class="progress-fill"
+                                            style="width: 0%"
+                                        ></div>
+                                    </div>
+
+                                    <div
+                                        id="todayHabitsList"
+                                        class="today-habits-list"
+                                    ></div>
+                                </section>
+
+                                <!-- HABIT TRACKER -->
+                                <section
+                                    class="panel tracker-panel"
+                                    data-section="habitTracker"
+                                >
+                                    <div class="panel-header tracker-header">
+                                        <div>
+                                            <div class="panel-kicker">
+                                                Habit tracker
+                                            </div>
+                                            <h2 id="trackerMonthTitle">
+                                                August 2026
+                                            </h2>
+                                        </div>
+
+                                        <div class="month-controls">
+                                            <button
+                                                id="prevMonthBtn"
+                                                class="icon-button"
+                                                type="button"
+                                                aria-label="Previous month"
+                                                title="Previous month"
+                                            >
+                                                ‹
+                                            </button>
+
+                                            <button
+                                                id="todayMonthBtn"
+                                                class="button button-secondary button-small"
+                                                type="button"
+                                            >
+                                                Today
+                                            </button>
+
+                                            <button
+                                                id="nextMonthBtn"
+                                                class="icon-button"
+                                                type="button"
+                                                aria-label="Next month"
+                                                title="Next month"
+                                            >
+                                                ›
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <div class="tracker-scroll">
+                                        <div
+                                            id="habitTracker"
+                                            class="habit-tracker"
+                                            role="grid"
+                                            aria-label="Monthly habit tracker"
+                                        ></div>
+                                    </div>
+                                </section>
+                            </div>
+
+                            <!-- RIGHT COLUMN -->
+                            <aside class="dashboard-side-column">
+                                <!-- MOTIVATION -->
+                                <section class="panel motivation-panel">
+                                    <div class="motivation-icon">✦</div>
+
+                                    <div class="panel-kicker">
+                                        Daily reminder
+                                    </div>
+
+                                    <blockquote id="motivationQuote">
+                                        “Consistency beats motivation.”
+                                    </blockquote>
+
+                                    <div class="motivation-footer">
+                                        <span id="motivationQuoteIndex"
+                                            >01</span
+                                        >
+                                        <span class="motivation-line"></span>
+                                        <span>Keep going</span>
+                                    </div>
+                                </section>
+
+                                <!-- WEEKLY SUMMARY -->
+                                <section
+                                    class="panel weekly-panel"
+                                    data-section="weeklySummary"
+                                >
+                                    <div class="panel-header compact">
+                                        <div>
+                                            <div class="panel-kicker">
+                                                This week
+                                            </div>
+                                            <h2>Weekly summary</h2>
+                                        </div>
+                                    </div>
+
+                                    <div class="weekly-main-stat">
+                                        <strong id="weeklyCompleted">0</strong>
+                                        <span>/</span>
+                                        <span id="weeklyPossible">0</span>
+                                    </div>
+
+                                    <div class="weekly-label">
+                                        completed check-ins
+                                    </div>
+
+                                    <div class="progress-track">
+                                        <div
+                                            id="weeklyProgressBar"
+                                            class="progress-fill"
+                                            style="width: 0%"
+                                        ></div>
+                                    </div>
+
+                                    <div class="weekly-metrics">
+                                        <div class="weekly-metric">
+                                            <span>Completion</span>
+                                            <strong id="weeklyCompletion"
+                                                >0%</strong
+                                            >
+                                        </div>
+
+                                        <div class="weekly-metric">
+                                            <span>Best day</span>
+                                            <strong id="weeklyBestDay"
+                                                >—</strong
+                                            >
+                                        </div>
+                                    </div>
+                                </section>
+
+                                <!-- QUICK ACTIONS -->
+                                <section
+                                    class="panel quick-actions-panel"
+                                    data-section="quickActions"
+                                >
+                                    <div class="panel-header compact">
+                                        <div>
+                                            <div class="panel-kicker">
+                                                Shortcuts
+                                            </div>
+                                            <h2>Quick actions</h2>
+                                        </div>
+                                    </div>
+
+                                    <div class="quick-actions">
+                                        <button
+                                            id="quickAddHabit"
+                                            class="quick-action"
+                                            type="button"
+                                        >
+                                            <span class="quick-action-icon"
+                                                >＋</span
+                                            >
+                                            <span>
+                                                <strong>Add habit</strong>
+                                                <small
+                                                    >Create something new</small
+                                                >
+                                            </span>
+                                            <span class="quick-action-arrow"
+                                                >→</span
+                                            >
+                                        </button>
+
+                                        <button
+                                            class="quick-action"
+                                            type="button"
+                                            data-page="statistics"
+                                        >
+                                            <span class="quick-action-icon"
+                                                >◒</span
+                                            >
+                                            <span>
+                                                <strong>View statistics</strong>
+                                                <small
+                                                    >See your performance</small
+                                                >
+                                            </span>
+                                            <span class="quick-action-arrow"
+                                                >→</span
+                                            >
+                                        </button>
+
+                                        <button
+                                            class="quick-action"
+                                            type="button"
+                                            data-page="goals"
+                                        >
+                                            <span class="quick-action-icon"
+                                                >◎</span
+                                            >
+                                            <span>
+                                                <strong>Manage goals</strong>
+                                                <small
+                                                    >Track what matters</small
+                                                >
+                                            </span>
+                                            <span class="quick-action-arrow"
+                                                >→</span
+                                            >
+                                        </button>
+                                    </div>
+                                </section>
+                            </aside>
+                        </section>
+                    </section>
+
+                    <!-- ==================================================
              CALENDAR PAGE
         =================================================== -->
-        <section
-          id="page-calendar"
-          class="page"
-          data-page-view="calendar"
-        >
+                    <section
+                        id="page-calendar"
+                        class="page"
+                        data-page-view="calendar"
+                    >
+                        <div class="page-heading">
+                            <div>
+                                <div class="eyebrow">
+                                    <span class="eyebrow-dot"></span>
+                                    Calendar
+                                </div>
 
-          <div class="page-heading">
-            <div>
-              <div class="eyebrow">
-                <span class="eyebrow-dot"></span>
-                Calendar
-              </div>
+                                <h1>Habit calendar</h1>
 
-              <h1>Habit calendar</h1>
+                                <p>
+                                    Explore your consistency across every day.
+                                </p>
+                            </div>
 
-              <p>
-                Explore your consistency across every day.
-              </p>
-            </div>
+                            <div class="page-heading-actions">
+                                <button
+                                    id="calendarTodayBtn"
+                                    class="button button-secondary"
+                                    type="button"
+                                >
+                                    Today
+                                </button>
+                            </div>
+                        </div>
 
-            <div class="page-heading-actions">
-              <button
-                id="calendarTodayBtn"
-                class="button button-secondary"
-                type="button"
-              >
-                Today
-              </button>
-            </div>
-          </div>
+                        <section class="panel calendar-page-panel">
+                            <div class="calendar-toolbar">
+                                <div class="calendar-month-control">
+                                    <button
+                                        id="calendarPrevBtn"
+                                        class="icon-button"
+                                        type="button"
+                                        aria-label="Previous month"
+                                    >
+                                        ‹
+                                    </button>
 
-          <section class="panel calendar-page-panel">
+                                    <h2 id="calendarMonthTitle">August 2026</h2>
 
-            <div class="calendar-toolbar">
+                                    <button
+                                        id="calendarNextBtn"
+                                        class="icon-button"
+                                        type="button"
+                                        aria-label="Next month"
+                                    >
+                                        ›
+                                    </button>
+                                </div>
 
-              <div class="calendar-month-control">
-                <button
-                  id="calendarPrevBtn"
-                  class="icon-button"
-                  type="button"
-                  aria-label="Previous month"
-                >
-                  ‹
-                </button>
+                                <div
+                                    id="calendarLegend"
+                                    class="calendar-legend"
+                                >
+                                    <span>
+                                        <i class="legend-dot completed"></i>
+                                        Completed
+                                    </span>
 
-                <h2 id="calendarMonthTitle">
-                  August 2026
-                </h2>
+                                    <span>
+                                        <i class="legend-dot incomplete"></i>
+                                        Incomplete
+                                    </span>
 
-                <button
-                  id="calendarNextBtn"
-                  class="icon-button"
-                  type="button"
-                  aria-label="Next month"
-                >
-                  ›
-                </button>
-              </div>
+                                    <span>
+                                        <i class="legend-dot today"></i>
+                                        Today
+                                    </span>
+                                </div>
+                            </div>
 
-              <div
-                id="calendarLegend"
-                class="calendar-legend"
-              >
-                <span>
-                  <i class="legend-dot completed"></i>
-                  Completed
-                </span>
+                            <div id="fullCalendar" class="full-calendar"></div>
 
-                <span>
-                  <i class="legend-dot incomplete"></i>
-                  Incomplete
-                </span>
+                            <!-- CONTRIBUTION HEATMAP -->
+                            <div class="heatmap-section">
+                                <div class="panel-header compact">
+                                    <div>
+                                        <div class="panel-kicker">
+                                            Last 26 weeks
+                                        </div>
+                                        <h2>Activity heatmap</h2>
+                                    </div>
+                                    <span
+                                        class="panel-description"
+                                        id="heatmapTotal"
+                                    ></span>
+                                </div>
+                                <div
+                                    id="contributionHeatmap"
+                                    class="contribution-heatmap"
+                                    role="img"
+                                    aria-label="Daily check-in activity for the last 26 weeks"
+                                ></div>
+                                <div class="heatmap-legend">
+                                    <span>Less</span>
+                                    <i class="heatmap-cell level-0"></i>
+                                    <i class="heatmap-cell level-1"></i>
+                                    <i class="heatmap-cell level-2"></i>
+                                    <i class="heatmap-cell level-3"></i>
+                                    <i class="heatmap-cell level-4"></i>
+                                    <span>More</span>
+                                </div>
+                            </div>
+                        </section>
+                    </section>
 
-                <span>
-                  <i class="legend-dot today"></i>
-                  Today
-                </span>
-              </div>
-
-            </div>
-
-            <div
-              id="fullCalendar"
-              class="full-calendar"
-            ></div>
-
-          </section>
-
-        </section>
-
-        <!-- ==================================================
+                    <!-- ==================================================
              STATISTICS PAGE
         =================================================== -->
-        <section
-          id="page-statistics"
-          class="page"
-          data-page-view="statistics"
-        >
+                    <section
+                        id="page-statistics"
+                        class="page"
+                        data-page-view="statistics"
+                    >
+                        <div class="page-heading">
+                            <div>
+                                <div class="eyebrow">
+                                    <span class="eyebrow-dot"></span>
+                                    Insights
+                                </div>
 
-          <div class="page-heading">
-            <div>
-              <div class="eyebrow">
-                <span class="eyebrow-dot"></span>
-                Insights
-              </div>
+                                <h1>Statistics</h1>
 
-              <h1>Statistics</h1>
+                                <p>
+                                    Understand your consistency and improve with
+                                    intention.
+                                </p>
+                            </div>
+                        </div>
 
-              <p>
-                Understand your consistency and improve with intention.
-              </p>
-            </div>
-          </div>
+                        <!-- STATISTICS SUMMARY -->
+                        <section class="stats-grid statistics-summary">
+                            <article class="stat-card">
+                                <div class="stat-card-top">
+                                    <div class="stat-icon stat-icon-green">
+                                        ✓
+                                    </div>
+                                    <span class="stat-label"
+                                        >Overall completion</span
+                                    >
+                                </div>
 
-          <!-- STATISTICS SUMMARY -->
-          <section class="stats-grid statistics-summary">
+                                <div class="stat-value">
+                                    <span id="statisticsOverall">0</span
+                                    ><small>%</small>
+                                </div>
+                            </article>
 
-            <article class="stat-card">
-              <div class="stat-card-top">
-                <div class="stat-icon stat-icon-green">✓</div>
-                <span class="stat-label">Overall completion</span>
-              </div>
+                            <article class="stat-card">
+                                <div class="stat-card-top">
+                                    <div class="stat-icon stat-icon-orange">
+                                        🔥
+                                    </div>
+                                    <span class="stat-label"
+                                        >Current streak</span
+                                    >
+                                </div>
 
-              <div class="stat-value">
-                <span id="statisticsOverall">0</span><small>%</small>
-              </div>
-            </article>
+                                <div
+                                    class="stat-value"
+                                    id="statisticsCurrentStreak"
+                                >
+                                    0
+                                </div>
+                            </article>
 
-            <article class="stat-card">
-              <div class="stat-card-top">
-                <div class="stat-icon stat-icon-orange">🔥</div>
-                <span class="stat-label">Current streak</span>
-              </div>
+                            <article class="stat-card">
+                                <div class="stat-card-top">
+                                    <div class="stat-icon stat-icon-purple">
+                                        ✦
+                                    </div>
+                                    <span class="stat-label">Best streak</span>
+                                </div>
 
-              <div class="stat-value" id="statisticsCurrentStreak">
-                0
-              </div>
-            </article>
+                                <div
+                                    class="stat-value"
+                                    id="statisticsBestStreak"
+                                >
+                                    0
+                                </div>
+                            </article>
 
-            <article class="stat-card">
-              <div class="stat-card-top">
-                <div class="stat-icon stat-icon-purple">✦</div>
-                <span class="stat-label">Best streak</span>
-              </div>
+                            <article class="stat-card">
+                                <div class="stat-card-top">
+                                    <div class="stat-icon stat-icon-blue">
+                                        ✓
+                                    </div>
+                                    <span class="stat-label"
+                                        >Total check-ins</span
+                                    >
+                                </div>
 
-              <div class="stat-value" id="statisticsBestStreak">
-                0
-              </div>
-            </article>
+                                <div
+                                    class="stat-value"
+                                    id="statisticsTotalCompleted"
+                                >
+                                    0
+                                </div>
+                            </article>
+                        </section>
 
-            <article class="stat-card">
-              <div class="stat-card-top">
-                <div class="stat-icon stat-icon-blue">✓</div>
-                <span class="stat-label">Completed habits</span>
-              </div>
+                        <!-- CHART GRID -->
+                        <section class="charts-grid">
+                            <article class="panel chart-panel chart-large">
+                                <div class="panel-header">
+                                    <div>
+                                        <div class="panel-kicker">Activity</div>
 
-              <div class="stat-value" id="statisticsTotalCompleted">
-                0
-              </div>
-            </article>
+                                        <h2>Daily completion</h2>
+                                    </div>
 
-          </section>
+                                    <span class="chart-period">
+                                        Last 30 days
+                                    </span>
+                                </div>
 
-          <!-- CHART GRID -->
-          <section class="charts-grid">
+                                <div class="chart-container">
+                                    <canvas id="dailyChart"></canvas>
+                                </div>
+                            </article>
 
-            <article class="panel chart-panel chart-large">
+                            <article class="panel chart-panel">
+                                <div class="panel-header">
+                                    <div>
+                                        <div class="panel-kicker">Rhythm</div>
 
-              <div class="panel-header">
-                <div>
-                  <div class="panel-kicker">
-                    Activity
-                  </div>
+                                        <h2>Weekly completion</h2>
+                                    </div>
+                                </div>
 
-                  <h2>Daily completion</h2>
-                </div>
+                                <div class="chart-container">
+                                    <canvas id="weeklyChart"></canvas>
+                                </div>
+                            </article>
 
-                <span class="chart-period">
-                  Last 30 days
-                </span>
-              </div>
+                            <article class="panel chart-panel">
+                                <div class="panel-header">
+                                    <div>
+                                        <div class="panel-kicker">
+                                            Long-term
+                                        </div>
 
-              <div class="chart-container">
-                <canvas id="dailyChart"></canvas>
-              </div>
+                                        <h2>Monthly completion</h2>
+                                    </div>
+                                </div>
 
-            </article>
+                                <div class="chart-container">
+                                    <canvas id="monthlyChart"></canvas>
+                                </div>
+                            </article>
+                        </section>
 
-            <article class="panel chart-panel">
+                        <!-- HABIT PERFORMANCE -->
+                        <section class="panel performance-panel">
+                            <div class="panel-header">
+                                <div>
+                                    <div class="panel-kicker">Breakdown</div>
 
-              <div class="panel-header">
-                <div>
-                  <div class="panel-kicker">
-                    Rhythm
-                  </div>
+                                    <h2>Habit performance</h2>
+                                </div>
 
-                  <h2>Weekly completion</h2>
-                </div>
-              </div>
+                                <span class="panel-description">
+                                    Compare consistency across habits
+                                </span>
+                            </div>
 
-              <div class="chart-container">
-                <canvas id="weeklyChart"></canvas>
-              </div>
+                            <div
+                                id="habitPerformanceList"
+                                class="habit-performance-list"
+                            ></div>
+                        </section>
 
-            </article>
+                        <!-- BEST / LOWEST -->
+                        <section class="insight-grid">
+                            <article class="panel insight-card best-insight">
+                                <div class="insight-icon">↗</div>
 
-            <article class="panel chart-panel">
+                                <div>
+                                    <div class="panel-kicker">
+                                        Best performer
+                                    </div>
 
-              <div class="panel-header">
-                <div>
-                  <div class="panel-kicker">
-                    Long-term
-                  </div>
+                                    <h2 id="bestPerformingHabit">—</h2>
 
-                  <h2>Monthly completion</h2>
-                </div>
-              </div>
+                                    <p id="bestPerformingHabitMeta">
+                                        Start tracking to see your strongest
+                                        habit.
+                                    </p>
+                                </div>
+                            </article>
 
-              <div class="chart-container">
-                <canvas id="monthlyChart"></canvas>
-              </div>
+                            <article class="panel insight-card lowest-insight">
+                                <div class="insight-icon">↘</div>
 
-            </article>
+                                <div>
+                                    <div class="panel-kicker">
+                                        Needs attention
+                                    </div>
 
-          </section>
+                                    <h2 id="lowestPerformingHabit">—</h2>
 
-          <!-- HABIT PERFORMANCE -->
-          <section class="panel performance-panel">
+                                    <p id="lowestPerformingHabitMeta">
+                                        Your performance will appear here.
+                                    </p>
+                                </div>
+                            </article>
+                        </section>
+                    </section>
 
-            <div class="panel-header">
-
-              <div>
-                <div class="panel-kicker">
-                  Breakdown
-                </div>
-
-                <h2>Habit performance</h2>
-              </div>
-
-              <span class="panel-description">
-                Compare consistency across habits
-              </span>
-
-            </div>
-
-            <div
-              id="habitPerformanceList"
-              class="habit-performance-list"
-            ></div>
-
-          </section>
-
-          <!-- BEST / LOWEST -->
-          <section class="insight-grid">
-
-            <article class="panel insight-card best-insight">
-
-              <div class="insight-icon">↗</div>
-
-              <div>
-                <div class="panel-kicker">
-                  Best performer
-                </div>
-
-                <h2 id="bestPerformingHabit">
-                  —
-                </h2>
-
-                <p id="bestPerformingHabitMeta">
-                  Start tracking to see your strongest habit.
-                </p>
-              </div>
-
-            </article>
-
-            <article class="panel insight-card lowest-insight">
-
-              <div class="insight-icon">↘</div>
-
-              <div>
-                <div class="panel-kicker">
-                  Needs attention
-                </div>
-
-                <h2 id="lowestPerformingHabit">
-                  —
-                </h2>
-
-                <p id="lowestPerformingHabitMeta">
-                  Your performance will appear here.
-                </p>
-              </div>
-
-            </article>
-
-          </section>
-
-        </section>
-
-        <!-- ==================================================
+                    <!-- ==================================================
              GOALS PAGE
         =================================================== -->
-        <section
-          id="page-goals"
-          class="page"
-          data-page-view="goals"
-        >
+                    <section
+                        id="page-goals"
+                        class="page"
+                        data-page-view="goals"
+                    >
+                        <div class="page-heading">
+                            <div>
+                                <div class="eyebrow">
+                                    <span class="eyebrow-dot"></span>
+                                    Direction
+                                </div>
 
-          <div class="page-heading">
+                                <h1>Goals</h1>
 
-            <div>
-              <div class="eyebrow">
-                <span class="eyebrow-dot"></span>
-                Direction
-              </div>
+                                <p>Turn intentions into measurable progress.</p>
+                            </div>
 
-              <h1>Goals</h1>
+                            <button
+                                id="addGoalBtn"
+                                class="button button-primary"
+                                type="button"
+                            >
+                                <span class="button-icon">＋</span>
+                                Add Goal
+                            </button>
+                        </div>
 
-              <p>
-                Turn intentions into measurable progress.
-              </p>
-            </div>
+                        <section class="goals-summary-grid">
+                            <article class="stat-card">
+                                <div class="stat-card-top">
+                                    <div class="stat-icon stat-icon-blue">
+                                        ◎
+                                    </div>
+                                    <span class="stat-label">Active goals</span>
+                                </div>
 
-            <button
-              id="addGoalBtn"
-              class="button button-primary"
-              type="button"
-            >
-              <span class="button-icon">＋</span>
-              Add Goal
-            </button>
+                                <div class="stat-value" id="activeGoalsCount">
+                                    0
+                                </div>
+                            </article>
 
-          </div>
+                            <article class="stat-card">
+                                <div class="stat-card-top">
+                                    <div class="stat-icon stat-icon-green">
+                                        ✓
+                                    </div>
+                                    <span class="stat-label"
+                                        >Completed goals</span
+                                    >
+                                </div>
 
-          <section class="goals-summary-grid">
+                                <div
+                                    class="stat-value"
+                                    id="completedGoalsCount"
+                                >
+                                    0
+                                </div>
+                            </article>
 
-            <article class="stat-card">
-              <div class="stat-card-top">
-                <div class="stat-icon stat-icon-blue">◎</div>
-                <span class="stat-label">Active goals</span>
-              </div>
+                            <article class="stat-card">
+                                <div class="stat-card-top">
+                                    <div class="stat-icon stat-icon-purple">
+                                        ↗
+                                    </div>
+                                    <span class="stat-label"
+                                        >Average progress</span
+                                    >
+                                </div>
 
-              <div class="stat-value" id="activeGoalsCount">
-                0
-              </div>
-            </article>
+                                <div class="stat-value">
+                                    <span id="averageGoalProgress">0</span
+                                    ><small>%</small>
+                                </div>
+                            </article>
+                        </section>
 
-            <article class="stat-card">
-              <div class="stat-card-top">
-                <div class="stat-icon stat-icon-green">✓</div>
-                <span class="stat-label">Completed goals</span>
-              </div>
+                        <section id="goalsList" class="goals-grid"></section>
 
-              <div class="stat-value" id="completedGoalsCount">
-                0
-              </div>
-            </article>
+                        <div id="goalsEmptyState" class="empty-state" hidden>
+                            <div class="empty-state-icon">◎</div>
 
-            <article class="stat-card">
-              <div class="stat-card-top">
-                <div class="stat-icon stat-icon-purple">↗</div>
-                <span class="stat-label">Average progress</span>
-              </div>
+                            <h2>No goals yet</h2>
 
-              <div class="stat-value">
-                <span id="averageGoalProgress">0</span><small>%</small>
-              </div>
-            </article>
+                            <p>
+                                Create your first goal and start turning
+                                progress into momentum.
+                            </p>
 
-          </section>
+                            <button
+                                class="button button-primary"
+                                type="button"
+                                id="emptyAddGoalBtn"
+                            >
+                                Create your first goal
+                            </button>
+                        </div>
+                    </section>
 
-          <section
-            id="goalsList"
-            class="goals-grid"
-          ></section>
-
-          <div
-            id="goalsEmptyState"
-            class="empty-state"
-            hidden
-          >
-            <div class="empty-state-icon">◎</div>
-
-            <h2>No goals yet</h2>
-
-            <p>
-              Create your first goal and start turning progress into momentum.
-            </p>
-
-            <button
-              class="button button-primary"
-              type="button"
-              id="emptyAddGoalBtn"
-            >
-              Create your first goal
-            </button>
-          </div>
-
-        </section>
-
-        <!-- ==================================================
+                    <!-- ==================================================
              SETTINGS PAGE
         =================================================== -->
-        <section
-          id="page-settings"
-          class="page"
-          data-page-view="settings"
-        >
-
-          <div class="page-heading">
-
-            <div>
-              <div class="eyebrow">
-                <span class="eyebrow-dot"></span>
-                Preferences
-              </div>
-
-              <h1>Settings</h1>
-
-              <p>
-                Make HabitFlow work exactly the way you like.
-              </p>
-            </div>
-
-          </div>
-
-          <div class="settings-layout">
-
-            <!-- APPEARANCE -->
-            <section class="panel settings-section">
-
-              <div class="settings-section-heading">
-                <div class="settings-section-icon">◐</div>
-
-                <div>
-                  <h2>Appearance</h2>
-                  <p>Customize the visual experience.</p>
-                </div>
-              </div>
-
-              <div class="settings-options">
-
-                <div class="setting-row">
-
-                  <div class="setting-info">
-                    <strong>Theme</strong>
-                    <span>Choose your preferred appearance.</span>
-                  </div>
-
-                  <div
-                    id="themeSelector"
-                    class="segmented-control"
-                    role="group"
-                    aria-label="Theme"
-                  >
-                    <button
-                      type="button"
-                      data-theme-value="light"
+                    <section
+                        id="page-settings"
+                        class="page"
+                        data-page-view="settings"
                     >
-                      Light
-                    </button>
+                        <div class="page-heading">
+                            <div>
+                                <div class="eyebrow">
+                                    <span class="eyebrow-dot"></span>
+                                    Preferences
+                                </div>
 
-                    <button
-                      type="button"
-                      data-theme-value="dark"
-                    >
-                      Dark
-                    </button>
+                                <h1>Settings</h1>
 
-                    <button
-                      type="button"
-                      data-theme-value="amoled"
-                    >
-                      AMOLED
-                    </button>
-                  </div>
+                                <p>
+                                    Make HabitFlow work exactly the way you
+                                    like.
+                                </p>
+                            </div>
+                        </div>
 
+                        <div class="settings-layout">
+                            <!-- APPEARANCE -->
+                            <section class="panel settings-section">
+                                <div class="settings-section-heading">
+                                    <div class="settings-section-icon">◐</div>
+
+                                    <div>
+                                        <h2>Appearance</h2>
+                                        <p>Customize the visual experience.</p>
+                                    </div>
+                                </div>
+
+                                <div class="settings-options">
+                                    <div class="setting-row">
+                                        <div class="setting-info">
+                                            <strong>Theme</strong>
+                                            <span
+                                                >Choose your preferred
+                                                appearance.</span
+                                            >
+                                        </div>
+
+                                        <div
+                                            id="themeSelector"
+                                            class="segmented-control"
+                                            role="group"
+                                            aria-label="Theme"
+                                        >
+                                            <button
+                                                type="button"
+                                                data-theme-value="light"
+                                            >
+                                                Light
+                                            </button>
+
+                                            <button
+                                                type="button"
+                                                data-theme-value="dark"
+                                            >
+                                                Dark
+                                            </button>
+
+                                            <button
+                                                type="button"
+                                                data-theme-value="amoled"
+                                            >
+                                                AMOLED
+                                            </button>
+
+                                            <button
+                                                type="button"
+                                                data-theme-value="system"
+                                            >
+                                                System
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <div class="setting-row">
+                                        <div class="setting-info">
+                                            <strong>Accent color</strong>
+                                            <span
+                                                >Choose the color used for
+                                                highlights.</span
+                                            >
+                                        </div>
+
+                                        <div
+                                            id="accentPicker"
+                                            class="accent-picker"
+                                        >
+                                            <button
+                                                type="button"
+                                                class="accent-option"
+                                                data-accent="blue"
+                                                aria-label="Blue accent"
+                                            ></button>
+
+                                            <button
+                                                type="button"
+                                                class="accent-option"
+                                                data-accent="purple"
+                                                aria-label="Purple accent"
+                                            ></button>
+
+                                            <button
+                                                type="button"
+                                                class="accent-option"
+                                                data-accent="green"
+                                                aria-label="Green accent"
+                                            ></button>
+
+                                            <button
+                                                type="button"
+                                                class="accent-option"
+                                                data-accent="orange"
+                                                aria-label="Orange accent"
+                                            ></button>
+
+                                            <button
+                                                type="button"
+                                                class="accent-option"
+                                                data-accent="pink"
+                                                aria-label="Pink accent"
+                                            ></button>
+                                        </div>
+                                    </div>
+
+                                    <div class="setting-row">
+                                        <div class="setting-info">
+                                            <strong>Font size</strong>
+                                            <span
+                                                >Adjust interface text
+                                                size.</span
+                                            >
+                                        </div>
+
+                                        <select
+                                            id="fontSizeSetting"
+                                            class="setting-select"
+                                            aria-label="Font size"
+                                        >
+                                            <option value="small">Small</option>
+                                            <option value="medium">
+                                                Medium
+                                            </option>
+                                            <option value="large">Large</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="setting-row">
+                                        <div class="setting-info">
+                                            <strong>Compact mode</strong>
+                                            <span
+                                                >Reduce spacing throughout the
+                                                dashboard.</span
+                                            >
+                                        </div>
+
+                                        <label class="switch">
+                                            <input
+                                                type="checkbox"
+                                                id="compactModeSetting"
+                                            />
+                                            <span class="switch-slider"></span>
+                                        </label>
+                                    </div>
+
+                                    <div class="setting-row">
+                                        <div class="setting-info">
+                                            <strong>Animations</strong>
+                                            <span
+                                                >Enable smooth interface
+                                                transitions.</span
+                                            >
+                                        </div>
+
+                                        <label class="switch">
+                                            <input
+                                                type="checkbox"
+                                                id="animationsSetting"
+                                            />
+                                            <span class="switch-slider"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <!-- BEHAVIOR -->
+                            <section class="panel settings-section">
+                                <div class="settings-section-heading">
+                                    <div class="settings-section-icon">⚙</div>
+
+                                    <div>
+                                        <h2>Behavior</h2>
+                                        <p>Control how HabitFlow behaves.</p>
+                                    </div>
+                                </div>
+
+                                <div class="settings-options">
+                                    <div class="setting-row">
+                                        <div class="setting-info">
+                                            <strong>Week starts on</strong>
+                                            <span
+                                                >Used for weekly summaries and
+                                                calendars.</span
+                                            >
+                                        </div>
+
+                                        <select
+                                            id="weekStartSetting"
+                                            class="setting-select"
+                                            aria-label="Week starts on"
+                                        >
+                                            <option value="monday">
+                                                Monday
+                                            </option>
+                                            <option value="sunday">
+                                                Sunday
+                                            </option>
+                                        </select>
+                                    </div>
+
+                                    <div class="setting-row">
+                                        <div class="setting-info">
+                                            <strong
+                                                >Today button behavior</strong
+                                            >
+                                            <span
+                                                >Choose where Today navigation
+                                                takes you.</span
+                                            >
+                                        </div>
+
+                                        <select
+                                            id="todayBehaviorSetting"
+                                            class="setting-select"
+                                            aria-label="Today button behavior"
+                                        >
+                                            <option value="current-month">
+                                                Go to today's date
+                                            </option>
+
+                                            <option value="dashboard">
+                                                Dashboard
+                                            </option>
+
+                                            <option value="calendar">
+                                                Calendar
+                                            </option>
+                                        </select>
+                                    </div>
+
+                                    <div class="setting-row">
+                                        <div class="setting-info">
+                                            <strong>Reduced motion</strong>
+                                            <span
+                                                >Minimize animations for
+                                                accessibility.</span
+                                            >
+                                        </div>
+
+                                        <label class="switch">
+                                            <input
+                                                type="checkbox"
+                                                id="reducedMotionSetting"
+                                            />
+                                            <span class="switch-slider"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <section
+                                id="settingsCustomization"
+                                class="settings-customization"
+                            ></section>
+
+                            <!-- DATA -->
+                            <section class="panel settings-section">
+                                <div class="settings-section-heading">
+                                    <div class="settings-section-icon">⇅</div>
+
+                                    <div>
+                                        <h2>Data</h2>
+                                        <p>
+                                            Protect and manage your HabitFlow
+                                            data.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="settings-actions-grid">
+                                    <button
+                                        id="exportDataBtn"
+                                        class="settings-action"
+                                        type="button"
+                                    >
+                                        <span class="settings-action-icon"
+                                            >↓</span
+                                        >
+
+                                        <span>
+                                            <strong>Export data</strong>
+                                            <small
+                                                >Download a JSON backup</small
+                                            >
+                                        </span>
+
+                                        <span>→</span>
+                                    </button>
+
+                                    <button
+                                        id="importDataBtn"
+                                        class="settings-action"
+                                        type="button"
+                                    >
+                                        <span class="settings-action-icon"
+                                            >↑</span
+                                        >
+
+                                        <span>
+                                            <strong>Import data</strong>
+                                            <small>Restore a JSON backup</small>
+                                        </span>
+
+                                        <span>→</span>
+                                    </button>
+
+                                    <button
+                                        id="clearHistoryBtn"
+                                        class="settings-action"
+                                        type="button"
+                                    >
+                                        <span class="settings-action-icon"
+                                            >⌫</span
+                                        >
+
+                                        <span>
+                                            <strong>Clear history</strong>
+                                            <small
+                                                >Remove completion
+                                                history</small
+                                            >
+                                        </span>
+
+                                        <span>→</span>
+                                    </button>
+
+                                    <button
+                                        id="resetAppearanceBtn"
+                                        class="settings-action"
+                                        type="button"
+                                    >
+                                        <span class="settings-action-icon"
+                                            >↺</span
+                                        >
+
+                                        <span>
+                                            <strong>Reset appearance</strong>
+                                            <small
+                                                >Restore visual defaults</small
+                                            >
+                                        </span>
+
+                                        <span>→</span>
+                                    </button>
+
+                                    <button
+                                        id="resetTrackerBtn"
+                                        class="settings-action danger-action"
+                                        type="button"
+                                    >
+                                        <span class="settings-action-icon"
+                                            >!</span
+                                        >
+
+                                        <span>
+                                            <strong>Reset tracker</strong>
+                                            <small
+                                                >Delete all tracker data</small
+                                            >
+                                        </span>
+
+                                        <span>→</span>
+                                    </button>
+                                </div>
+
+                                <input
+                                    id="importFileInput"
+                                    type="file"
+                                    accept="application/json,.json"
+                                    hidden
+                                />
+                            </section>
+
+                            <!-- INFORMATION -->
+                            <section class="panel settings-section">
+                                <div class="settings-section-heading">
+                                    <div class="settings-section-icon">i</div>
+
+                                    <div>
+                                        <h2>Information</h2>
+                                        <p>
+                                            Overview of your HabitFlow
+                                            workspace.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="info-grid">
+                                    <div class="info-item">
+                                        <span>Habits</span>
+                                        <strong id="settingsHabitCount"
+                                            >0</strong
+                                        >
+                                    </div>
+
+                                    <div class="info-item">
+                                        <span>Tracked days</span>
+                                        <strong id="settingsTrackedDays"
+                                            >0</strong
+                                        >
+                                    </div>
+
+                                    <div class="info-item">
+                                        <span>Current theme</span>
+                                        <strong id="settingsCurrentTheme"
+                                            >Light</strong
+                                        >
+                                    </div>
+
+                                    <div class="info-item">
+                                        <span>App version</span>
+                                        <strong data-app-version>2.0.0</strong>
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+                    </section>
                 </div>
+            </main>
+        </div>
 
-                <div class="setting-row">
-
-                  <div class="setting-info">
-                    <strong>Accent color</strong>
-                    <span>Choose the color used for highlights.</span>
-                  </div>
-
-                  <div
-                    id="accentPicker"
-                    class="accent-picker"
-                  >
-                    <button
-                      type="button"
-                      class="accent-option"
-                      data-accent="blue"
-                      aria-label="Blue accent"
-                    ></button>
-
-                    <button
-                      type="button"
-                      class="accent-option"
-                      data-accent="purple"
-                      aria-label="Purple accent"
-                    ></button>
-
-                    <button
-                      type="button"
-                      class="accent-option"
-                      data-accent="green"
-                      aria-label="Green accent"
-                    ></button>
-
-                    <button
-                      type="button"
-                      class="accent-option"
-                      data-accent="orange"
-                      aria-label="Orange accent"
-                    ></button>
-
-                    <button
-                      type="button"
-                      class="accent-option"
-                      data-accent="pink"
-                      aria-label="Pink accent"
-                    ></button>
-                  </div>
-
-                </div>
-
-                <div class="setting-row">
-
-                  <div class="setting-info">
-                    <strong>Font size</strong>
-                    <span>Adjust interface text size.</span>
-                  </div>
-
-                  <select
-                    id="fontSizeSetting"
-                    class="setting-select"
-                    aria-label="Font size"
-                  >
-                    <option value="small">Small</option>
-                    <option value="medium">Medium</option>
-                    <option value="large">Large</option>
-                  </select>
-
-                </div>
-
-                <div class="setting-row">
-
-                  <div class="setting-info">
-                    <strong>Compact mode</strong>
-                    <span>Reduce spacing throughout the dashboard.</span>
-                  </div>
-
-                  <label class="switch">
-                    <input
-                      type="checkbox"
-                      id="compactModeSetting"
-                    >
-                    <span class="switch-slider"></span>
-                  </label>
-
-                </div>
-
-                <div class="setting-row">
-
-                  <div class="setting-info">
-                    <strong>Animations</strong>
-                    <span>Enable smooth interface transitions.</span>
-                  </div>
-
-                  <label class="switch">
-                    <input
-                      type="checkbox"
-                      id="animationsSetting"
-                    >
-                    <span class="switch-slider"></span>
-                  </label>
-
-                </div>
-
-              </div>
-
-            </section>
-
-            <!-- BEHAVIOR -->
-            <section class="panel settings-section">
-
-              <div class="settings-section-heading">
-                <div class="settings-section-icon">⚙</div>
-
-                <div>
-                  <h2>Behavior</h2>
-                  <p>Control how HabitFlow behaves.</p>
-                </div>
-              </div>
-
-              <div class="settings-options">
-
-                <div class="setting-row">
-
-                  <div class="setting-info">
-                    <strong>Week starts on</strong>
-                    <span>Used for weekly summaries and calendars.</span>
-                  </div>
-
-                  <select
-                    id="weekStartSetting"
-                    class="setting-select"
-                    aria-label="Week starts on"
-                  >
-                    <option value="monday">Monday</option>
-                    <option value="sunday">Sunday</option>
-                  </select>
-
-                </div>
-
-                <div class="setting-row">
-
-                  <div class="setting-info">
-                    <strong>Today button behavior</strong>
-                    <span>Choose where Today navigation takes you.</span>
-                  </div>
-
-                  <select
-                    id="todayBehaviorSetting"
-                    class="setting-select"
-                    aria-label="Today button behavior"
-                  >
-                    <option value="dashboard">
-                      Dashboard
-                    </option>
-
-                    <option value="calendar">
-                      Calendar
-                    </option>
-                  </select>
-
-                </div>
-
-                <div class="setting-row">
-
-                  <div class="setting-info">
-                    <strong>Reduced motion</strong>
-                    <span>Minimize animations for accessibility.</span>
-                  </div>
-
-                  <label class="switch">
-                    <input
-                      type="checkbox"
-                      id="reducedMotionSetting"
-                    >
-                    <span class="switch-slider"></span>
-                  </label>
-
-                </div>
-
-              </div>
-
-            </section>
-
-            <section id="settingsCustomization" class="settings-customization"></section>
-
-            <!-- DATA -->
-            <section class="panel settings-section">
-
-              <div class="settings-section-heading">
-                <div class="settings-section-icon">⇅</div>
-
-                <div>
-                  <h2>Data</h2>
-                  <p>Protect and manage your HabitFlow data.</p>
-                </div>
-              </div>
-
-              <div class="settings-actions-grid">
-
-                <button
-                  id="exportDataBtn"
-                  class="settings-action"
-                  type="button"
-                >
-                  <span class="settings-action-icon">↓</span>
-
-                  <span>
-                    <strong>Export data</strong>
-                    <small>Download a JSON backup</small>
-                  </span>
-
-                  <span>→</span>
-                </button>
-
-                <button
-                  id="importDataBtn"
-                  class="settings-action"
-                  type="button"
-                >
-                  <span class="settings-action-icon">↑</span>
-
-                  <span>
-                    <strong>Import data</strong>
-                    <small>Restore a JSON backup</small>
-                  </span>
-
-                  <span>→</span>
-                </button>
-
-                <button
-                  id="clearHistoryBtn"
-                  class="settings-action"
-                  type="button"
-                >
-                  <span class="settings-action-icon">⌫</span>
-
-                  <span>
-                    <strong>Clear history</strong>
-                    <small>Remove completion history</small>
-                  </span>
-
-                  <span>→</span>
-                </button>
-
-                <button
-                  id="resetAppearanceBtn"
-                  class="settings-action"
-                  type="button"
-                >
-                  <span class="settings-action-icon">↺</span>
-
-                  <span>
-                    <strong>Reset appearance</strong>
-                    <small>Restore visual defaults</small>
-                  </span>
-
-                  <span>→</span>
-                </button>
-
-                <button
-                  id="resetTrackerBtn"
-                  class="settings-action danger-action"
-                  type="button"
-                >
-                  <span class="settings-action-icon">!</span>
-
-                  <span>
-                    <strong>Reset tracker</strong>
-                    <small>Delete all tracker data</small>
-                  </span>
-
-                  <span>→</span>
-                </button>
-
-              </div>
-
-              <input
-                id="importFileInput"
-                type="file"
-                accept="application/json,.json"
-                hidden
-              >
-
-            </section>
-
-            <!-- INFORMATION -->
-            <section class="panel settings-section">
-
-              <div class="settings-section-heading">
-                <div class="settings-section-icon">i</div>
-
-                <div>
-                  <h2>Information</h2>
-                  <p>Overview of your HabitFlow workspace.</p>
-                </div>
-              </div>
-
-              <div class="info-grid">
-
-                <div class="info-item">
-                  <span>Habits</span>
-                  <strong id="settingsHabitCount">0</strong>
-                </div>
-
-                <div class="info-item">
-                  <span>Tracked days</span>
-                  <strong id="settingsTrackedDays">0</strong>
-                </div>
-
-                <div class="info-item">
-                  <span>Current theme</span>
-                  <strong id="settingsCurrentTheme">Light</strong>
-                </div>
-
-                <div class="info-item">
-                  <span>App version</span>
-                  <strong>2.0.0</strong>
-                </div>
-
-              </div>
-
-            </section>
-
-          </div>
-
-        </section>
-
-      </div>
-    </main>
-  </div>
-
-  <!-- ==================================================
+        <!-- ==================================================
        HABIT MODAL
   =================================================== -->
-  <div
-    id="habitModal"
-    class="modal-backdrop"
-    hidden
-    aria-hidden="true"
-  >
-    <div
-      class="modal"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="habitModalTitle"
-    >
+        <div id="habitModal" class="modal-backdrop" hidden aria-hidden="true">
+            <div
+                class="modal"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="habitModalTitle"
+            >
+                <div class="modal-header">
+                    <div>
+                        <div class="panel-kicker">Habit</div>
+                        <h2 id="habitModalTitle">Add habit</h2>
+                    </div>
 
-      <div class="modal-header">
+                    <button
+                        id="closeHabitModalBtn"
+                        class="icon-button"
+                        type="button"
+                        aria-label="Close habit dialog"
+                    >
+                        ×
+                    </button>
+                </div>
 
-        <div>
-          <div class="panel-kicker">Habit</div>
-          <h2 id="habitModalTitle">Add habit</h2>
+                <form id="habitForm">
+                    <input id="habitIdInput" type="hidden" />
+
+                    <div class="form-grid">
+                        <div class="form-field form-field-full">
+                            <label for="habitNameInput"> Habit name </label>
+
+                            <input
+                                id="habitNameInput"
+                                name="name"
+                                type="text"
+                                placeholder="e.g. Morning workout"
+                                maxlength="80"
+                                required
+                                autocomplete="off"
+                            />
+                        </div>
+
+                        <div class="form-field">
+                            <label for="habitIconInput"> Icon </label>
+
+                            <input
+                                id="habitIconInput"
+                                name="icon"
+                                type="text"
+                                placeholder="🏋️"
+                                maxlength="8"
+                                value="✓"
+                                list="iconChoices"
+                                autocomplete="off"
+                            />
+
+                            <datalist id="iconChoices"></datalist>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="habitCategoryInput"> Category </label>
+
+                            <select id="habitCategoryInput" name="category">
+                                <option value="Fitness">Fitness</option>
+                                <option value="Study">Study</option>
+                                <option value="Health">Health</option>
+                                <option value="Personal">Personal</option>
+                                <option value="Work">Work</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="habitTargetInput"> Target </label>
+
+                            <select id="habitTargetInput" name="target">
+                                <option value="daily">Daily</option>
+                                <option value="1">1 day/week</option>
+                                <option value="2">2 days/week</option>
+                                <option value="3">3 days/week</option>
+                                <option value="4">4 days/week</option>
+                                <option value="5">5 days/week</option>
+                                <option value="6">6 days/week</option>
+                                <option value="7">7 days/week</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button
+                            id="deleteHabitBtn"
+                            class="button button-danger"
+                            type="button"
+                            hidden
+                        >
+                            Delete
+                        </button>
+
+                        <div class="modal-footer-spacer"></div>
+
+                        <button
+                            id="cancelHabitBtn"
+                            class="button button-secondary"
+                            type="button"
+                        >
+                            Cancel
+                        </button>
+
+                        <button class="button button-primary" type="submit">
+                            Save habit
+                        </button>
+                    </div>
+                </form>
+            </div>
         </div>
 
-        <button
-          id="closeHabitModalBtn"
-          class="icon-button"
-          type="button"
-          aria-label="Close habit dialog"
-        >
-          ×
-        </button>
-
-      </div>
-
-      <form id="habitForm">
-
-        <input
-          id="habitIdInput"
-          type="hidden"
-        >
-
-        <div class="form-grid">
-
-          <div class="form-field form-field-full">
-
-            <label for="habitNameInput">
-              Habit name
-            </label>
-
-            <input
-              id="habitNameInput"
-              name="name"
-              type="text"
-              placeholder="e.g. Morning workout"
-              maxlength="80"
-              required
-              autocomplete="off"
-            >
-
-          </div>
-
-          <div class="form-field">
-
-            <label for="habitIconInput">
-              Icon
-            </label>
-
-            <input
-              id="habitIconInput"
-              name="icon"
-              type="text"
-              placeholder="🏋️"
-              maxlength="8"
-              value="✓"
-            >
-
-          </div>
-
-          <div class="form-field">
-
-            <label for="habitCategoryInput">
-              Category
-            </label>
-
-            <select
-              id="habitCategoryInput"
-              name="category"
-            >
-              <option value="Fitness">Fitness</option>
-              <option value="Study">Study</option>
-              <option value="Health">Health</option>
-              <option value="Personal">Personal</option>
-              <option value="Work">Work</option>
-              <option value="Other">Other</option>
-            </select>
-
-          </div>
-
-          <div class="form-field">
-
-            <label for="habitTargetInput">
-              Target
-            </label>
-
-            <select
-              id="habitTargetInput"
-              name="target"
-            >
-              <option value="daily">Daily</option>
-              <option value="1">1 day/week</option>
-              <option value="2">2 days/week</option>
-              <option value="3">3 days/week</option>
-              <option value="4">4 days/week</option>
-              <option value="5">5 days/week</option>
-              <option value="6">6 days/week</option>
-              <option value="7">7 days/week</option>
-            </select>
-
-          </div>
-
-        </div>
-
-        <div class="modal-footer">
-
-          <button
-            id="deleteHabitBtn"
-            class="button button-danger"
-            type="button"
-            hidden
-          >
-            Delete
-          </button>
-
-          <div class="modal-footer-spacer"></div>
-
-          <button
-            id="cancelHabitBtn"
-            class="button button-secondary"
-            type="button"
-          >
-            Cancel
-          </button>
-
-          <button
-            class="button button-primary"
-            type="submit"
-          >
-            Save habit
-          </button>
-
-        </div>
-
-      </form>
-
-    </div>
-  </div>
-
-  <!-- ==================================================
+        <!-- ==================================================
        GOAL MODAL
   =================================================== -->
-  <div
-    id="goalModal"
-    class="modal-backdrop"
-    hidden
-    aria-hidden="true"
-  >
-    <div
-      class="modal"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="goalModalTitle"
-    >
+        <div id="goalModal" class="modal-backdrop" hidden aria-hidden="true">
+            <div
+                class="modal"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="goalModalTitle"
+            >
+                <div class="modal-header">
+                    <div>
+                        <div class="panel-kicker">Goal</div>
+                        <h2 id="goalModalTitle">Add goal</h2>
+                    </div>
 
-      <div class="modal-header">
+                    <button
+                        id="closeGoalModalBtn"
+                        class="icon-button"
+                        type="button"
+                        aria-label="Close goal dialog"
+                    >
+                        ×
+                    </button>
+                </div>
 
-        <div>
-          <div class="panel-kicker">Goal</div>
-          <h2 id="goalModalTitle">Add goal</h2>
+                <form id="goalForm">
+                    <input id="goalIdInput" type="hidden" />
+
+                    <div class="form-grid">
+                        <div class="form-field form-field-full">
+                            <label for="goalNameInput"> Goal name </label>
+
+                            <input
+                                id="goalNameInput"
+                                type="text"
+                                placeholder="e.g. Finish 10 books"
+                                maxlength="100"
+                                required
+                                autocomplete="off"
+                            />
+                        </div>
+
+                        <div class="form-field">
+                            <label for="goalTargetInput"> Target </label>
+
+                            <input
+                                id="goalTargetInput"
+                                type="number"
+                                min="1"
+                                step="1"
+                                placeholder="10"
+                                required
+                            />
+                        </div>
+
+                        <div class="form-field">
+                            <label for="goalProgressInput">
+                                Current progress
+                            </label>
+
+                            <input
+                                id="goalProgressInput"
+                                type="number"
+                                min="0"
+                                step="1"
+                                placeholder="0"
+                                required
+                            />
+                        </div>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button
+                            id="deleteGoalBtn"
+                            class="button button-danger"
+                            type="button"
+                            hidden
+                        >
+                            Delete
+                        </button>
+
+                        <div class="modal-footer-spacer"></div>
+
+                        <button
+                            id="cancelGoalBtn"
+                            class="button button-secondary"
+                            type="button"
+                        >
+                            Cancel
+                        </button>
+
+                        <button class="button button-primary" type="submit">
+                            Save goal
+                        </button>
+                    </div>
+                </form>
+            </div>
         </div>
 
-        <button
-          id="closeGoalModalBtn"
-          class="icon-button"
-          type="button"
-          aria-label="Close goal dialog"
-        >
-          ×
-        </button>
-
-      </div>
-
-      <form id="goalForm">
-
-        <input
-          id="goalIdInput"
-          type="hidden"
-        >
-
-        <div class="form-grid">
-
-          <div class="form-field form-field-full">
-
-            <label for="goalNameInput">
-              Goal name
-            </label>
-
-            <input
-              id="goalNameInput"
-              type="text"
-              placeholder="e.g. Finish 10 books"
-              maxlength="100"
-              required
-              autocomplete="off"
-            >
-
-          </div>
-
-          <div class="form-field">
-
-            <label for="goalTargetInput">
-              Target
-            </label>
-
-            <input
-              id="goalTargetInput"
-              type="number"
-              min="1"
-              step="1"
-              placeholder="10"
-              required
-            >
-
-          </div>
-
-          <div class="form-field">
-
-            <label for="goalProgressInput">
-              Current progress
-            </label>
-
-            <input
-              id="goalProgressInput"
-              type="number"
-              min="0"
-              step="1"
-              placeholder="0"
-              required
-            >
-
-          </div>
-
-        </div>
-
-        <div class="modal-footer">
-
-          <button
-            id="deleteGoalBtn"
-            class="button button-danger"
-            type="button"
-            hidden
-          >
-            Delete
-          </button>
-
-          <div class="modal-footer-spacer"></div>
-
-          <button
-            id="cancelGoalBtn"
-            class="button button-secondary"
-            type="button"
-          >
-            Cancel
-          </button>
-
-          <button
-            class="button button-primary"
-            type="submit"
-          >
-            Save goal
-          </button>
-
-        </div>
-
-      </form>
-
-    </div>
-  </div>
-
-  <!-- ==================================================
+        <!-- ==================================================
        CONFIRMATION MODAL
   =================================================== -->
-  <div
-    id="confirmModal"
-    class="modal-backdrop"
-    hidden
-    aria-hidden="true"
-  >
-    <div
-      class="modal modal-small"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="confirmModalTitle"
-    >
+        <div id="confirmModal" class="modal-backdrop" hidden aria-hidden="true">
+            <div
+                class="modal modal-small"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="confirmModalTitle"
+            >
+                <div class="confirm-icon">!</div>
 
-      <div class="confirm-icon">!</div>
+                <div class="confirm-content">
+                    <h2 id="confirmModalTitle">Are you sure?</h2>
 
-      <div class="confirm-content">
-        <h2 id="confirmModalTitle">
-          Are you sure?
-        </h2>
+                    <p id="confirmModalMessage">
+                        This action cannot be undone.
+                    </p>
+                </div>
 
-        <p id="confirmModalMessage">
-          This action cannot be undone.
-        </p>
-      </div>
+                <div class="modal-footer">
+                    <button
+                        id="cancelConfirmBtn"
+                        class="button button-secondary"
+                        type="button"
+                    >
+                        Cancel
+                    </button>
 
-      <div class="modal-footer">
+                    <button
+                        id="confirmActionBtn"
+                        class="button button-danger"
+                        type="button"
+                    >
+                        Continue
+                    </button>
+                </div>
+            </div>
+        </div>
 
-        <button
-          id="cancelConfirmBtn"
-          class="button button-secondary"
-          type="button"
-        >
-          Cancel
-        </button>
-
-        <button
-          id="confirmActionBtn"
-          class="button button-danger"
-          type="button"
-        >
-          Continue
-        </button>
-
-      </div>
-
-    </div>
-  </div>
-
-  <!-- ==================================================
+        <!-- ==================================================
        TOAST CONTAINER
   =================================================== -->
-  <div
-    id="toastContainer"
-    class="toast-container"
-    aria-live="polite"
-    aria-atomic="true"
-  ></div>
-
-</body>
+        <div
+            id="toastContainer"
+            class="toast-container"
+            aria-live="polite"
+            aria-atomic="true"
+        ></div>
+    </body>
 </html>

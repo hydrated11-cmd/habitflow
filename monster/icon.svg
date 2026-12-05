@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="HabitFlow">
+  <rect width="512" height="512" rx="112" fill="#4f6df5"/>
+  <path d="M128 296c0-12 8-22 20-26l72-24c10-3 16-13 14-23l-16-72c-3-12 5-24 17-27s24 5 27 17l16 72c8 36-14 72-50 84l-72 24c-12 4-24-4-27-16l-4-16c-3-12 5-24 17-27s24 5 27 17l2 8z" fill="#fff" opacity="0.95"/>
+  <circle cx="344" cy="176" r="36" fill="#fff"/>
+  <path d="M344 156v22l14 10" stroke="#4f6df5" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M144 360h224" stroke="#fff" stroke-width="24" stroke-linecap="round" opacity="0.55"/>
+  <path d="M144 404h140" stroke="#fff" stroke-width="24" stroke-linecap="round" opacity="0.35"/>
+</svg>

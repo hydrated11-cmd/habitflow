@@ -1,0 +1,28 @@
+{
+    "name": "HabitFlow — Habit & Productivity Dashboard",
+    "short_name": "HabitFlow",
+    "description": "A local-first habit tracking and productivity dashboard. Your data never leaves your device.",
+    "id": "/",
+    "start_url": "./index.html",
+    "scope": "./",
+    "display": "standalone",
+    "orientation": "any",
+    "background_color": "#f6f7f9",
+    "theme_color": "#4f6df5",
+    "icons": [
+        {
+            "src": "icon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml",
+            "purpose": "any"
+        },
+        {
+            "src": "icon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml",
+            "purpose": "maskable"
+        }
+    ],
+    "categories": ["productivity", "lifestyle"],
+    "lang": "en"
+}

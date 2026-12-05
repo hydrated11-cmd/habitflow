@@ -1,0 +1,8 @@
+# Third-party vendored code keeps its original formatting.
+monster/vendor/
+
+# Lockfile churn is noise; npm owns its formatting.
+package-lock.json
+
+# Generated/regenerated artifacts.
+node_modules/
