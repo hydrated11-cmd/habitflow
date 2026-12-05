@@ -1,0 +1,16 @@
+{
+    "endOfLine": "lf",
+    "overrides": [
+        {
+            "files": [
+                "monster/script.js",
+                "monster/src/*.js",
+                "tests/*.js",
+                "eslint.config.js"
+            ],
+            "options": {
+                "tabWidth": 4
+            }
+        }
+    ]
+}
